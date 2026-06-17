@@ -1,0 +1,692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>قصر العقارية | فلل وعقارات فاخرة</title>
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background: #f8f9fa;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* ====== Navbar ====== */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            padding: 15px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            font-size: 28px;
+            font-weight: 900;
+            color: #1a3a5c;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo span {
+            color: #c9a96e;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 35px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 700;
+            font-size: 16px;
+            transition: color 0.3s;
+            position: relative;
+        }
+
+        .nav-links a:hover {
+            color: #c9a96e;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            right: 0;
+            width: 0;
+            height: 2px;
+            background: #c9a96e;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* ====== Hero Section ====== */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, rgba(26,58,92,0.85) 0%, rgba(0,0,0,0.6) 100%), 
+                        url('https://i.postimg.cc/XYZ123/villa-pool.jpg');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+
+        .hero-content h1 {
+            font-size: 72px;
+            font-weight: 900;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 10px rgba(0,0,0,0.3);
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero-content p {
+            font-size: 24px;
+            margin-bottom: 40px;
+            opacity: 0.9;
+            animation: fadeInUp 1s ease 0.2s both;
+        }
+
+        .btn-gold {
+            display: inline-block;
+            padding: 18px 50px;
+            background: linear-gradient(135deg, #c9a96e 0%, #b8944f 100%);
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: 700;
+            border-radius: 50px;
+            box-shadow: 0 10px 30px rgba(201,169,110,0.4);
+            transition: all 0.3s;
+            animation: fadeInUp 1s ease 0.4s both;
+            border: none;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(201,169,110,0.6);
+        }
+
+        .scroll-down {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: white;
+            font-size: 30px;
+            animation: bounce 2s infinite;
+            cursor: pointer;
+        }
+
+        /* ====== About Section ====== */
+        .about {
+            padding: 100px 50px;
+            background: white;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 42px;
+            color: #1a3a5c;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            right: 50%;
+            transform: translateX(50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #c9a96e, #1a3a5c);
+            border-radius: 2px;
+        }
+
+        .section-title p {
+            color: #666;
+            font-size: 18px;
+            margin-top: 25px;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .about-text p {
+            font-size: 18px;
+            line-height: 2;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+            margin-top: 40px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 30px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border: 2px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .stat-item:hover {
+            border-color: #c9a96e;
+            transform: translateY(-5px);
+        }
+
+        .stat-item h3 {
+            font-size: 36px;
+            color: #c9a96e;
+            margin-bottom: 10px;
+        }
+
+        .stat-item p {
+            color: #666;
+            font-weight: 700;
+        }
+
+        /* ====== Properties Section ====== */
+        .properties {
+            padding: 100px 50px;
+            background: linear-gradient(180deg, #f8f9fa 0%, white 100%);
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 40px;
+        }
+
+        .property-card {
+            background: white;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.4s;
+            position: relative;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .property-img {
+            height: 280px;
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        .property-badge {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: #c9a96e;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        .property-info {
+            padding: 30px;
+        }
+
+        .property-info h3 {
+            font-size: 24px;
+            color: #1a3a5c;
+            margin-bottom: 10px;
+        }
+
+        .property-location {
+            color: #888;
+            font-size: 15px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .property-price {
+            font-size: 28px;
+            color: #c9a96e;
+            font-weight: 900;
+            margin-bottom: 15px;
+        }
+
+        .property-features {
+            display: flex;
+            gap: 20px;
+            color: #666;
+            font-size: 14px;
+        }
+
+        .property-features span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* ====== Why Us Section ====== */
+        .why-us {
+            padding: 100px 50px;
+            background: #1a3a5c;
+            color: white;
+            text-align: center;
+        }
+
+        .why-us .section-title h2 {
+            color: white;
+        }
+
+        .why-us .section-title h2::after {
+            background: #c9a96e;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-top: 60px;
+        }
+
+        .feature-box {
+            padding: 40px 30px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 20px;
+            border: 1px solid rgba(201,169,110,0.3);
+            transition: all 0.3s;
+        }
+
+        .feature-box:hover {
+            background: rgba(255,255,255,0.1);
+            transform: scale(1.05);
+        }
+
+        .feature-icon {
+            font-size: 50px;
+            margin-bottom: 20px;
+        }
+
+        .feature-box h3 {
+            font-size: 22px;
+            margin-bottom: 15px;
+            color: #c9a96e;
+        }
+
+        .feature-box p {
+            opacity: 0.8;
+            line-height: 1.8;
+        }
+
+        /* ====== Contact Section ====== */
+        .contact {
+            padding: 100px 50px;
+            background: white;
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .contact-info h3 {
+            font-size: 28px;
+            color: #1a3a5c;
+            margin-bottom: 30px;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 25px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .contact-item:hover {
+            background: #1a3a5c;
+            color: white;
+        }
+
+        .contact-item:hover .contact-icon {
+            color: #c9a96e;
+        }
+
+        .contact-icon {
+            font-size: 24px;
+            color: #1a3a5c;
+            transition: color 0.3s;
+        }
+
+        .contact-form {
+            background: linear-gradient(135deg, #1a3a5c 0%, #2c5282 100%);
+            padding: 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+        }
+
+        .contact-form h3 {
+            color: white;
+            font-size: 28px;
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            color: #c9a96e;
+            font-weight: 700;
+            margin-bottom: 8px;
+            font-size: 15px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            font-size: 16px;
+            font-family: 'Tajawal', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input::placeholder,
+        .form-group textarea::placeholder {
+            color: rgba(255,255,255,0.5);
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #c9a96e;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 18px;
+            background: linear-gradient(135deg, #c9a96e 0%, #b8944f 100%);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-family: 'Tajawal', sans-serif;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(201,169,110,0.4);
+        }
+
+        /* ====== Footer ====== */
+        footer {
+            background: #0f1f2e;
+            color: white;
+            padding: 50px;
+            text-align: center;
+        }
+
+        footer p {
+            opacity: 0.7;
+            font-size: 16px;
+        }
+
+        footer .logo {
+            justify-content: center;
+            margin-bottom: 20px;
+            color: white;
+        }
+
+        /* ====== Animations ====== */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            40% {
+                transform: translateX(-50%) translateY(-15px);
+            }
+            60% {
+                transform: translateX(-50%) translateY(-8px);
+            }
+        }
+
+        /* ====== Responsive ====== */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 40px;
+            }
+            .about-content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+            .nav-links {
+                display: none;
+            }
+            .properties-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navbar -->
+    <nav>
+        <div class="logo">🏛️ قصر <span>العقارية</span></div>
+        <ul class="nav-links">
+            <li><a href="#home">الرئيسية</a></li>
+            <li><a href="#about">من نحن</a></li>
+            <li><a href="#properties">عقاراتنا</a></li>
+            <li><a href="#why-us">لماذا نحن</a></li>
+            <li><a href="#contact">تواصل معنا</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>فلل فاخرة بانتظارك</h1>
+            <p>اكتشف عالمًا من الفخامة والرقي في أرقى المواقع</p>
+            <a href="#properties" class="btn-gold">استعرض عقاراتنا</a>
+        </div>
+        <div class="scroll-down">↓</div>
+    </section>
+
+    <!-- About Section -->
+    <section class="about" id="about">
+        <div class="container">
+            <div class="section-title">
+                <h2>من نحن</h2>
+                <p>نحن رواد العقارات الفاخرة في المنطقة</p>
+            </div>
+            <div class="about-content">
+                <div class="about-text">
+                    <p>قصر العقارية هي شركة رائدة في مجال العقارات الفاخرة، نقدم لكم تشكيلة واسعة من الفلل والشقق والقصور في أرقى المواقع. نؤمن بأن منزلك ليس مجرد مكان للسكن، بل هو تحفة فنية تعكس ذوقك الرفيع.</p>
+                    <p>مع أكثر من 15 عامًا من الخبرة، نضمن لك تجربة شراء سلسة وموثوقة، مع فريق متخصص يرافقك في كل خطوة.</p>
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h3>500+</h3>
+                            <p>عقار مباع</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>15+</h3>
+                            <p>سنة خبرة</p>
+                        </div>
+                        <div class="stat-item">
+                            <h3>98%</h3>
+                            <p>راضٍ عن الخدمة</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-img" style="background: url('https://i.postimg.cc/XYZ123/villa-modern.jpg') center/cover; height: 500px; border-radius: 20px; box-shadow: 0 20px 60px rgba(0,0,0,0.2);"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section class="properties" id="properties">
+        <div class="container">
+            <div class="section-title">
+                <h2>عقاراتنا المميزة</h2>
+                <p>اختر من بين أفضل العقارات الفاخرة</p>
+            </div>
+            <div class="properties-grid">
+                <!-- Property 1 -->
+                <div class="property-card">
+                    <div class="property-img" style="background-image: url('https://i.postimg.cc/XYZ123/villa-pool.jpg');">
+                        <span class="property-badge">فيلا فاخرة</span>
+                    </div>
+                    <div class="property-info">
+                        <h3>فيلا القصر الذهبي</h3>
+                        <div class="property-location">📍 أبوظبي، الإمارات</div>
+                        <div class="property-price">12,500,000 درهم</div>
+                        <div class="property-features">
+                            <span>🛏️ 6 غرف</span>
+                            <span>🛁 7 حمامات</span>
+                            <span>📐 850 م²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 2 -->
+                <div class="property-card">
+                    <div class="property-img" style="background-image: url('https://i.postimg.cc/XYZ123/apartment.jpg');">
+                        <span class="property-badge">شقة فاخرة</span>
+                    </div>
+                    <div class="property-info">
+                        <h3>أبراج النخبة</h3>
+                        <div class="property-location">📍 دبي، الإمارات</div>
+                        <div class="property-price">3,200,000 درهم</div>
+                        <div class="property-features">
+                            <span>🛏️ 3 غرف</span>
+                            <span>🛁 4 حمامات</span>
+                            <span>📐 320 م²</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Property 3 -->
+                <div class="property-card">
+                    <div class="property-img" style="background-image: url('https://i.postimg.cc/XYZ123/penthouse.jpg');">
+                        <span class="property-badge">بنتهاوس</span>
+                    </div>
+                    <div class="property-info">
+                        <h3>بنتهاوس السماء</h3>
+                        <div class="property-location">📍 الرياض، السعودية</div>
+                        <div class="property-price">8,900,000 ريال</div>
+                        <div class="property-features">
+                            <span>🛏️ 4 غرف</span>
+                            <span>🛁 5 حمامات</span>
+                            <span>📐 600 م²</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Us Section -->
+    <section class="why-us" id="why-us">
+        <div class="container">
+            <div class="section-title">
+                <h2>لماذا قصر العقارية؟</h2>
+                <p style="color: rgba(255,255,255,0.7);">نحن نقدم لك تجربة فريدة في عالم العقارات</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-box">
+                    <div class="feature-icon">✅</div>
+                    <h3>مصداقية تامة</h3>
+                    <p>جميع عقاراتنا مرخصة وموثقة رسميًا، مع ضمانات قانونية كاملة.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">🏆</div>
+                    <h3>خبرة 15 عامًا</h3>
+                    <p>فريق متخصص بخبرة واسعة في سوق العقارات الفاخرة.</p>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon">💎</div>
+                    <h3>عقارات حصرية</h3>
+                    <p>نوفر لك عقارات فريدة لا تجدها في أي مكان آخر.</p>
+                </div>
+                <di
